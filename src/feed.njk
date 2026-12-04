@@ -1,0 +1,29 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Adham Elarabawy — Writing</title>
+  <subtitle>Essays and notes on AI, research, and engineering.</subtitle>
+  <link href="https://elarabawy.com/feed.xml" rel="self" />
+  <link href="https://elarabawy.com/" />
+  <id>https://elarabawy.com/</id>
+  <author>
+    <name>Adham Elarabawy</name>
+    <email>adhamelarabawy@gmail.com</email>
+  </author>
+  {% if collections.writing.length %}
+  <updated>{{ collections.writing[0].date.toISOString() }}</updated>
+  {% endif %}
+  {% for post in collections.writing %}
+  <entry>
+    <title>{{ post.data.title | escape }}</title>
+    <link href="https://elarabawy.com{{ post.url }}" />
+    <updated>{{ post.date.toISOString() }}</updated>
+    <id>https://elarabawy.com{{ post.url }}</id>
+    {% if post.data.description %}<summary>{{ post.data.description | escape }}</summary>{% endif %}
+    <content type="html">{{ post.templateContent | escape }}</content>
+  </entry>
+  {% endfor %}
+</feed>

@@ -1,6 +1,6 @@
 ---
 title: "Hubris & Rooftops"
-description: "On AI, uncertainty, and the view from a San Francisco window."
+description: "On epistemic humility."
 socialImage: /assets/writing/hubris-murmuration.jpg
 socialImageAlt: "A murmuration of starlings above the wetlands at sunset."
 socialImageWidth: 1200

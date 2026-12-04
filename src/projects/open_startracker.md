@@ -4,14 +4,20 @@ layout: layout.njk
 
 description: An open-source 3D-printed star tracker with a motorized equatorial mount.
 date: 2021-07-19
+category: Robotics
+venue: Hardware
 tags: ["robotics", "machine learning"]
-image: /assets/projects/open_startracker_demo.gif
+video: /assets/projects/open_startracker_demo.mp4
+poster: /assets/projects/open_startracker_demo-poster.jpg
+image: /assets/projects/open_startracker_demo-poster.jpg
 ---
 
 # OpenStartracker
 
-<div style="display: flex; justify-content: center; align-items: center;">
-  <img src="/assets/projects/open_startracker_demo.gif" alt="Alt text" title="Image Title" style="width: 300px;" />
+<div class="project-media">
+  <video autoplay loop muted playsinline poster="/assets/projects/open_startracker_demo-poster.jpg" aria-label="OpenStartracker motorized equatorial mount demo" style="width: 340px;">
+    <source src="/assets/projects/open_startracker_demo.mp4" type="video/mp4" />
+  </video>
 </div>
 
 #### What is this?

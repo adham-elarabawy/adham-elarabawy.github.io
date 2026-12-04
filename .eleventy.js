@@ -3,14 +3,20 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("writingPreview", writingPreview);
   eleventyConfig.setServerPassthroughCopyBehavior("copy");
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
+  eleventyConfig.addFilter("readingTime", (html) => {
+    const text = String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const words = text ? text.split(" ").length : 0;
+    const mins = Math.max(1, Math.round(words / 220));
+    return `${mins} min read`;
+  });
 
   eleventyConfig.addPassthroughCopy("public");
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
 
 
-    eleventyConfig.addCollection("projects", function (collectionApi) {
-  return collectionApi.getFilteredByGlob("./src/projects/*.md").filter(item => item.inputPath.indexOf("index.md") === -1);
-});
+  eleventyConfig.addCollection("projects", function (collectionApi) {
+    return collectionApi.getFilteredByGlob("./src/projects/*.md").filter(item => !/\/index\.(md|liquid|njk)$/.test(item.inputPath));
+  });
 
   const getWriting = (collectionApi) => collectionApi
     .getFilteredByGlob("./src/blog/*.md")

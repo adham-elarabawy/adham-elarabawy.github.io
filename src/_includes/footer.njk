@@ -1,10 +1,18 @@
-<footer class="mt-16 pt-4 border-t border-gray-200 text-center text-sm text-gray-400">
-  <div class="grid grid-cols-3 gap-2 md:gap-4 mb-7">
-    <brain-viewer src="/assets/brain/" cut="sagittal" edge="north" labels class="brain-grain h-24 sm:h-32 md:h-36"></brain-viewer>
-    <brain-viewer src="/assets/brain/" cut="axial" edge="north" labels class="brain-grain h-24 sm:h-32 md:h-36"></brain-viewer>
-    <brain-viewer src="/assets/brain/" cut="coronal" edge="north" labels class="brain-grain h-24 sm:h-32 md:h-36"></brain-viewer>
+<footer class="mt-20 pt-8 border-t border-neutral-200/80 text-center">
+  <div class="grid grid-cols-3 gap-2 md:gap-4 mb-5">
+    <brain-viewer src="/assets/brain/" cut="sagittal" edge="pearl" labels class="brain-grain h-24 sm:h-32 md:h-36"></brain-viewer>
+    <brain-viewer src="/assets/brain/" cut="axial" edge="pearl" labels class="brain-grain h-24 sm:h-32 md:h-36"></brain-viewer>
+    <brain-viewer src="/assets/brain/" cut="coronal" edge="pearl" labels class="brain-grain h-24 sm:h-32 md:h-36"></brain-viewer>
   </div>
-  <p class="mt-0 mb-3 text-xs text-gray-400 italic">Here&rsquo;s my brain, from a T1-weighted MRI.</p>
-  &copy; {% year %} Adham Elarabawy.
+  <p class="mt-0 mb-5 text-xs text-neutral-400 italic">
+    Here&rsquo;s my brain, from a T1-weighted MRI &mdash; hover to slice, drag to rotate.
+  </p>
+  <div class="pt-4 border-t border-neutral-200/60 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
+    <span>&copy; {% year %} Adham Elarabawy</span>
+    <div class="flex items-center gap-4">
+      <a href="mailto:adhamelarabawy@gmail.com" class="text-neutral-400 hover:text-accent-600 transition no-underline">adhamelarabawy@gmail.com</a>
+      <a href="/feed.xml" class="text-neutral-400 hover:text-accent-600 transition no-underline">RSS</a>
+    </div>
+  </div>
   <script type="module" src="/assets/brain/brain-viewer.js?v=20261029f"></script>
 </footer>

@@ -4,14 +4,20 @@ layout: layout.njk
 
 description: An open-source precision differential drivetrain with spline path following.
 date: 2020-04-15
+category: Robotics
+venue: Hardware
 tags: ["robotics", "machine learning"]
-image: /assets/projects/drivetrain-demo.gif
+video: /assets/projects/drivetrain-demo.mp4
+poster: /assets/projects/drivetrain-demo-poster.jpg
+image: /assets/projects/drivetrain-demo-poster.jpg
 ---
 
 # Precision Drivetrain
 
-<div style="display: flex; justify-content: center; align-items: center;">
-  <img src="/assets/projects/drivetrain-demo.gif" alt="Alt text" title="Image Title" style="width: 350px;" />
+<div class="project-media">
+  <video autoplay loop muted playsinline poster="/assets/projects/drivetrain-demo-poster.jpg" aria-label="Precision Drivetrain following a spline trajectory" style="width: 380px;">
+    <source src="/assets/projects/drivetrain-demo.mp4" type="video/mp4" />
+  </video>
 </div>
 
 #### Introduction
@@ -26,24 +32,24 @@ This design choice came in the form of NEMA-17 motors and DRV-8825 stepper drive
 
 I then designed and 3D-printed the precision platform, seen here:
 
-<div style="display: flex; justify-content: center; align-items: center;">
-  <img src="/assets/projects/drivetrain_model.png" alt="Alt text" title="Image Title" style="width: 350px;" />
+<div class="project-media">
+  <img src="/assets/projects/drivetrain_model.png" alt="3D CAD model of the precision differential drivetrain" loading="lazy" decoding="async" style="width: 380px;" />
 </div>
 
-<div style="display: flex; justify-content: center; align-items: center;">
-  <img src="/assets/projects/final_drivetrain.JPG" alt="Alt text" title="Image Title" style="width: 350px; -webkit-transform: scaleX(-1); transform: scaleX(-1);" />
+<div class="project-media">
+  <img src="/assets/projects/final_drivetrain.JPG" alt="Assembled 3D-printed precision differential drivetrain" loading="lazy" decoding="async" style="width: 380px; -webkit-transform: scaleX(-1); transform: scaleX(-1);" />
 </div>
 
 You can find the source code for base control (for both the arduino & RPi) [on my github.](https://github.com/adham-elarabawy/Precision-Drivetrain-Platform)
 
 I also created a custom drive controller board that handled the interface between the arduino nano and the DRV stepper drivers:
 
-<div style="display: flex; justify-content: center; align-items: center;">
-  <img src="/assets/projects/drivetrain_top_board.jpg" alt="Alt text" title="Image Title" style="width: 200px;" />
+<div class="project-media">
+  <img src="/assets/projects/drivetrain_top_board.jpg" alt="Custom drive controller PCB top side" loading="lazy" decoding="async" style="width: 240px;" />
 </div>
 
-<div style="display: flex; justify-content: center; align-items: center;">
-  <img src="/assets/projects/drivetrain_bottom_board.jpg" alt="Alt text" title="Image Title" style="width: 200px;" />
+<div class="project-media">
+  <img src="/assets/projects/drivetrain_bottom_board.jpg" alt="Custom drive controller PCB bottom side" loading="lazy" decoding="async" style="width: 240px;" />
 </div>
 
 By this point, I could drive the robot with an xbox controller by using some simple differential drive logic to map the joystick values to velocities for the left & right sides of the drivetrain.
@@ -56,11 +62,11 @@ This didn't turn out to be trivial. After doing some research, I decided that I 
 
 *Note: If there is only one polynomial segment, the spline is often called a Bézier curve. If each segment is described by its ending positions and derivatives, it is said to be in "Hermite" form.*
 
-<div style="display: flex; justify-content: center; align-items: center;">
-  <img src="/assets/projects/drivetrain_chart.png" alt="Alt text" title="Image Title" style="width: 300px;" />
+<div class="project-media">
+  <img src="/assets/projects/drivetrain_chart.png" alt="Comparison chart of cubic and quintic Hermite splines" loading="lazy" decoding="async" style="width: 340px;" />
 </div>
 
-Then, it was just a matter of using a trapezoidal motion profile to find the corresponding velocity and acceleration for evenly spaced points to create a trajectory. But wait! Evenly spaced points? Well, it's quite hard to derive a fully continuous trajectory function, so what I did was determine the acceleration and velocity for a whole bunch of evenly spaced points on the path, then during runtime, I sample this model of the trajectory by passing in the elapsed time since the trajectory started, and I have a sample method that returns the estimated desired velocity by using simple linear interpolation. Since I have an excess of ~1000 control points on average, this is definitely more than accurate enough and it keeps this entire process fast enough to be sampled runtime.
+Then, it was just a matter of using a trapezoidal motion profile to find the corresponding velocity and acceleration for evenly spaced points to create a trajectory. But wait! Evenly spaced points? Well, it's quite hard to derive a fully continuous trajectory function, so what I did was determine the acceleration and velocity for a whole bunch of evenly spaced points on the path, then during runtime, I sample this model of the trajectory by passing in the elapsed time since the trajectory started, and I have a sample method that returns the estimated desired velocity by using simple linear interpolation. Since I have an excess of 1,000 control points on average, this is definitely more than accurate enough and it keeps this entire process fast enough to be sampled runtime.
 
 Just because I like matplotlib (who doesn't?), I decided to make a simple visualization tool so that one can preview the path & trajectory before actually deploying to the robot. *Note: Keep in mind that the trajectory animation isn't 100% accurate, since matplotlib sometimes takes more time to plot the animation than the desired timestep.*
 
@@ -69,14 +75,14 @@ You can find the source code for the visualization tool [on my github.](https://
 
 Here's a little demo:
 
-<div style="display: flex; justify-content: center; align-items: center;">
-  <iframe width="560" height="315" class="centered" src="https://www.youtube.com/embed/E_C7dhMRbvQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<div class="project-embed">
+  <iframe src="https://www.youtube.com/embed/E_C7dhMRbvQ" title="Precision Drivetrain path generation demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
 #### Some fun!
 
 I wanted to make a visualization tool for deriving quintic hermite splines, so while messing around with desmos, I decided to show all the control points, hermite basis functions, xy position/derivative/second derivative functions on the same plot. I found this to be quite aesthetically pleasing.
 
-<div style="display: flex; justify-content: center; align-items: center;">
-  <img src="/assets/projects/drivetrain_plot.png" alt="Alt text" title="Image Title" style="width: 300px;" />
+<div class="project-media">
+  <img src="/assets/projects/drivetrain_plot.png" alt="Desmos plot of quintic Hermite spline basis functions and derivatives" loading="lazy" decoding="async" style="width: 340px;" />
 </div>

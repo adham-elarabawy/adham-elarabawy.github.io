@@ -1,0 +1,48 @@
+---
+title: Projects
+description: Research papers, robotics builds, and open-source tools by Adham Elarabawy.
+layout: layout.njk
+prose: false
+permalink: /projects/
+---
+
+<header class="mb-6">
+  <div class="flex items-baseline justify-between gap-4">
+    <h1 class="m-0 font-serif text-[1.75rem] md:text-[2rem] font-semibold tracking-[-0.02em] text-text">Projects</h1>
+    <span class="text-sm text-neutral-400">{{ collections.projects.size }} selected</span>
+  </div>
+  <p class="mt-2 mb-0 font-serif text-[1rem] text-neutral-600 leading-relaxed">
+    Papers in video and representation learning, open-source robotics hardware, and developer tools.
+  </p>
+
+  <div class="flex flex-wrap gap-2 mt-5" role="group" aria-label="Filter projects by category">
+    <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-pill" data-filter="research" aria-pressed="false">Research</button>
+    <button type="button" class="filter-pill" data-filter="robotics" aria-pressed="false">Robotics</button>
+    <button type="button" class="filter-pill" data-filter="tools" aria-pressed="false">Tools</button>
+  </div>
+</header>
+
+<ul id="projects-list" class="mt-0 mb-0 pl-0 list-none divide-y divide-neutral-200/60">
+{% assign sortedProjects = collections.projects | sort: "data.date" | reverse %}
+{% for project in sortedProjects %}
+{% include "project-card.liquid" %}
+{% endfor %}
+</ul>
+
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('.filter-pill');
+    const items = document.querySelectorAll('#projects-list > .project-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        items.forEach((item) => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

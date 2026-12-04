@@ -1,16 +1,24 @@
-<nav class="mb-8 flex justify-between items-center">
-{# the home page already has my name as its heading #}
-{% if page.url != "/" %}
-<a
-  href="/"
-  class="text-lg font-semibold tracking-tight text-text hover:text-accent-600 transition">
-  Adham Elarabawy
-</a>
-{% else %}
-<span></span>
-{% endif %}
-  <div class="text-sm space-x-4">
-    <a href="/projects/" class="text-text hover:text-accent-600 transition">Projects</a>
-    <a href="/blog/" class="text-text hover:text-accent-600 transition">Writing</a>
+<nav class="mb-10 md:mb-12 flex justify-between items-baseline" aria-label="Primary">
+  {# Home page displays the name prominently in the hero #}
+  {% if page.url != "/" %}
+  <a
+    href="/"
+    class="font-serif text-[1.125rem] font-semibold tracking-[-0.015em] text-text hover:text-accent-600 transition no-underline">
+    Adham Elarabawy
+  </a>
+  {% else %}
+  <span></span>
+  {% endif %}
+  <div class="text-sm flex items-center gap-5">
+    <a
+      href="/projects/"
+      {% if page.url and page.url.startsWith("/projects") %}aria-current="page" class="text-text underline decoration-accent-500 decoration-[1.5px] underline-offset-[5px]"{% else %}class="text-neutral-500 hover:text-accent-600 transition no-underline"{% endif %}>
+      Projects
+    </a>
+    <a
+      href="/blog/"
+      {% if page.url and page.url.startsWith("/blog") %}aria-current="page" class="text-text underline decoration-accent-500 decoration-[1.5px] underline-offset-[5px]"{% else %}class="text-neutral-500 hover:text-accent-600 transition no-underline"{% endif %}>
+      Writing
+    </a>
   </div>
 </nav>

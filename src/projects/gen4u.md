@@ -6,6 +6,8 @@ description: A framework that repurposes frozen video diffusion models as genera
 authors: ["Michael King", "Aravindh Mahendran", "Matthew Koichi Grimes", "Fedor Kitashov", "Adham Elarabawy", "Pedro Velez", "Maks Ovsjanikov", "Viorica Pătrăucean"]
 equal_contributors: ["Michael King", "Aravindh Mahendran"]
 affiliation: Google DeepMind
+category: Research
+venue: arXiv
 date: 2026-07-07
 tags: ["video understanding", "video generation", "diffusion models"]
 image: /assets/projects/gen4u-preview.jpg

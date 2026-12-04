@@ -2,16 +2,100 @@
 layout: layout.njk
 ---
 <article class="writing-article">
-  <a href="/blog/" class="writing-back">&larr; All writing</a>
+  <a href="/blog/" class="writing-back text-sm text-neutral-400 hover:text-accent-600 transition no-underline">&larr; All writing</a>
   <header class="writing-header">
     <h1 class="writing-title">{{ title }}</h1>
-    <p class="writing-date"><time datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ page.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) }}</time></p>
+    <p class="writing-date">
+      <time datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ page.date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) }}</time>
+      <span class="mx-1.5 text-neutral-300" aria-hidden="true">&middot;</span>
+      <span>{{ content | readingTime }}</span>
+    </p>
     {% if headingImage %}
     <div class="writing-paper">
-    <img class="writing-heading-image" src="{{ headingImage }}" alt="{{ headingAlt or title }}" {% if headingWidth and headingHeight %}width="{{ headingWidth }}" height="{{ headingHeight }}"{% endif %} />
+      <img class="writing-heading-image" src="{{ headingImage }}" alt="{{ headingAlt or title }}" {% if headingWidth and headingHeight %}width="{{ headingWidth }}" height="{{ headingHeight }}"{% endif %} />
     </div>
     {% if headingText %}<p class="writing-mobile-title" aria-hidden="true">{{ headingText }}</p>{% endif %}
     {% endif %}
   </header>
-  <div class="writing-body">{{ content | safe }}</div>
+  <div class="writing-body">
+    {{ content | safe }}
+    <div class="sidenotes-layer not-prose" aria-label="Margin notes"></div>
+  </div>
 </article>
+
+<script>
+  (function () {
+    const article = document.querySelector('.writing-article');
+    const body = article?.querySelector('.writing-body');
+    const layer = body?.querySelector('.sidenotes-layer');
+    const footnotes = body?.querySelector('.writing-footnotes');
+    if (!article || !body || !layer || !footnotes) return;
+
+    const refs = Array.from(body.querySelectorAll('sup[id^="footnote-ref-"]'));
+    if (!refs.length) return;
+
+    const notes = [];
+    refs.forEach((sup) => {
+      const link = sup.querySelector('a[href^="#"]');
+      if (!link) return;
+      const targetId = link.getAttribute('href').slice(1);
+      const source = footnotes.querySelector('#' + CSS.escape(targetId));
+      if (!source) return;
+
+      const clone = source.cloneNode(true);
+      const numEl = clone.querySelector('sup');
+      const numText = (numEl?.textContent || link.textContent || '').trim();
+      numEl?.remove();
+      clone.querySelector('a[role="doc-backlink"]')?.remove();
+
+      const aside = document.createElement('aside');
+      aside.className = 'sidenote';
+      aside.innerHTML = '<span class="sidenote-num">' + numText + '</span>' + clone.innerHTML.trim();
+
+      const toggle = (on) => {
+        sup.classList.toggle('is-highlighted', on);
+        aside.classList.toggle('is-highlighted', on);
+      };
+      sup.addEventListener('mouseenter', () => toggle(true));
+      sup.addEventListener('mouseleave', () => toggle(false));
+      aside.addEventListener('mouseenter', () => toggle(true));
+      aside.addEventListener('mouseleave', () => toggle(false));
+
+      link.addEventListener('click', (e) => {
+        if (window.matchMedia('(min-width: 1120px)').matches) {
+          e.preventDefault();
+          aside.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          toggle(true);
+          setTimeout(() => toggle(false), 1800);
+        }
+      });
+
+      layer.appendChild(aside);
+      notes.push({ sup, aside });
+    });
+
+    if (!notes.length) return;
+    article.classList.add('has-sidenotes');
+
+    function layout() {
+      if (!window.matchMedia('(min-width: 1120px)').matches) return;
+      const bodyTop = body.getBoundingClientRect().top;
+      let minTop = 0;
+      notes.forEach(({ sup, aside }) => {
+        const refTop = sup.getBoundingClientRect().top - bodyTop - 6;
+        const top = Math.max(minTop, refTop);
+        aside.style.top = top + 'px';
+        minTop = top + aside.offsetHeight + 16;
+      });
+    }
+
+    layout();
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(layout);
+    }
+    const ro = new ResizeObserver(layout);
+    ro.observe(body);
+  })();
+</script>

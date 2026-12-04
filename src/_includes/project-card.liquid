@@ -1,12 +1,65 @@
-<li class="flex flex-col sm:flex-row items-start gap-y-2 sm:gap-y-0 sm:gap-x-3 py-5 sm:py-2.5 pl-0 first:pt-0">
-<div class="w-full sm:w-28 md:w-40 shrink-0 overflow-hidden rounded-sm">
-{% if project.data.external_url %}<a href="{{ project.data.external_url }}" target="_blank" rel="noopener" class="block no-underline" aria-label="View {{ project.data.title }}">{% else %}<a href="{{ project.url }}" class="block no-underline" aria-label="View {{ project.data.title }}">{% endif %}<img src="{{ project.data.image }}" alt="{{ project.data.title }}" class="m-0 w-full aspect-[5/4] object-cover object-center" />
-</a>
-</div>
-<div class="min-w-0 w-full">
-<p class="m-0 mb-0.5 text-xs text-gray-400 tracking-wide uppercase">{{ project.data.date | date: "%B %Y" }}</p>
-<h3 class="m-0 mb-0.5 text-sm md:text-base font-semibold text-text leading-snug">{% if project.data.external_url %}<a href="{{ project.data.external_url }}" target="_blank" rel="noopener" class="hover:text-accent-600 transition no-underline">{{ project.data.title }}</a>{% else %}<a href="{{ project.url }}" class="hover:text-accent-600 transition no-underline">{{ project.data.title }}</a>{% endif %}</h3>
-{% if project.data.description %}<p class="m-0 text-sm text-gray-600 leading-snug">{{ project.data.description }}</p>{% endif %}
-{% if project.data.authors %}<p class="m-0 mt-1.5 text-xs text-gray-500 leading-[1.4]">{% for author in project.data.authors %}{% if author == "Adham Elarabawy" %}<strong class="font-semibold text-gray-700">{{ author }}</strong>{% else %}{{ author }}{% endif %}{% if project.data.equal_contributors contains author %}<sup class="ml-px">&#42;</sup>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if project.data.affiliation %}<span class="mx-1 text-gray-300" aria-hidden="true">·</span><span class="italic font-medium text-gray-500">{{ project.data.affiliation }}</span>{% endif %}</p>{% elsif project.data.contributor %}<p class="m-0 mt-1.5 text-xs text-gray-500 leading-[1.4]">{% if project.data.collaboration %}<span class="italic font-medium">{{ project.data.collaboration }}</span><span class="mx-1 text-gray-300" aria-hidden="true">·</span>{% endif %}<strong class="font-semibold text-gray-700">{{ project.data.contributor }}</strong>, contributor</p>{% endif %}
-</div>
+<li class="group project-card flex flex-col sm:flex-row items-start gap-y-3 sm:gap-y-0 sm:gap-x-5 py-5 first:pt-1" data-category="{{ project.data.category | default: 'Other' | downcase }}">
+  <div class="w-full sm:w-32 md:w-40 shrink-0 overflow-hidden rounded-[3px] bg-surface ring-1 ring-black/[0.07]">
+    {% if project.data.external_url %}
+    <a href="{{ project.data.external_url }}" target="_blank" rel="noopener" class="block no-underline" aria-label="View {{ project.data.title }}">
+    {% else %}
+    <a href="{{ project.url }}" class="block no-underline" aria-label="View {{ project.data.title }}">
+    {% endif %}
+      {% if project.data.video %}
+      <video
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+        {% if project.data.poster %}poster="{{ project.data.poster }}"{% endif %}
+        aria-label="{{ project.data.title }}"
+        class="block m-0 w-full aspect-[5/4] object-cover object-center transition duration-300 group-hover:scale-[1.02]">
+        <source src="{{ project.data.video }}" type="video/mp4" />
+      </video>
+      {% else %}
+      <img
+        src="{{ project.data.image }}"
+        alt="{{ project.data.title }}"
+        loading="lazy"
+        decoding="async"
+        class="block m-0 w-full aspect-[5/4] object-cover object-center transition duration-300 group-hover:scale-[1.02]" />
+      {% endif %}
+    </a>
+  </div>
+  <div class="min-w-0 w-full">
+    <div class="flex items-center gap-1.5 mb-1 text-xs text-neutral-400 tracking-wide uppercase">
+      <span>{{ project.data.date | date: "%B %Y" }}</span>
+      {% if project.data.venue %}
+      <span class="text-neutral-300" aria-hidden="true">&middot;</span>
+      <span class="text-neutral-500">{{ project.data.venue }}</span>
+      {% elsif project.data.category %}
+      <span class="text-neutral-300" aria-hidden="true">&middot;</span>
+      <span class="text-neutral-500">{{ project.data.category }}</span>
+      {% endif %}
+    </div>
+    <h3 class="m-0 mb-1 font-serif text-[1.05rem] md:text-[1.1rem] font-semibold text-text leading-[1.35]">
+      {% if project.data.external_url %}
+      <a href="{{ project.data.external_url }}" target="_blank" rel="noopener" class="text-text group-hover:text-accent-600 transition no-underline">
+        {{ project.data.title }}<span class="inline-block ml-1 text-[0.75em] text-neutral-400 group-hover:text-accent-500 transition-transform duration-200 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]" aria-hidden="true">&#8599;</span>
+      </a>
+      {% else %}
+      <a href="{{ project.url }}" class="text-text group-hover:text-accent-600 transition no-underline">
+        {{ project.data.title }}
+      </a>
+      {% endif %}
+    </h3>
+    {% if project.data.description %}
+    <p class="m-0 font-serif text-[0.9375rem] text-neutral-600 leading-[1.5]">{{ project.data.description }}</p>
+    {% endif %}
+    {% if project.data.authors %}
+    <p class="m-0 mt-1.5 text-[0.8125rem] text-neutral-500 leading-[1.45]">
+      {% for author in project.data.authors %}{% if author == "Adham Elarabawy" %}<strong class="font-semibold text-neutral-700">{{ author }}</strong>{% else %}{{ author }}{% endif %}{% if project.data.equal_contributors contains author %}<sup class="ml-px">&#42;</sup>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if project.data.affiliation %}<span class="mx-1.5 text-neutral-300" aria-hidden="true">&middot;</span><span class="italic text-neutral-500">{{ project.data.affiliation }}</span>{% endif %}
+    </p>
+    {% elsif project.data.contributor %}
+    <p class="m-0 mt-1.5 text-[0.8125rem] text-neutral-500 leading-[1.45]">
+      {% if project.data.collaboration %}<span class="italic">{{ project.data.collaboration }}</span><span class="mx-1.5 text-neutral-300" aria-hidden="true">&middot;</span>{% endif %}<strong class="font-semibold text-neutral-700">{{ project.data.contributor }}</strong>, contributor
+    </p>
+    {% endif %}
+  </div>
 </li>

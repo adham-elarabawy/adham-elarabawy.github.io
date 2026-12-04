@@ -1,0 +1,22 @@
+---
+layout: layout.njk
+title: Writing
+description: Essays and notes by Adham Elarabawy on AI, research, and engineering.
+prose: false
+permalink: /blog/
+---
+
+<header class="mb-6">
+  <div class="flex items-baseline justify-between gap-4">
+    <h1 class="m-0 font-serif text-[1.75rem] md:text-[2rem] font-semibold tracking-[-0.02em] text-text">Writing</h1>
+    <a href="/feed.xml" class="text-sm text-neutral-400 hover:text-accent-600 transition no-underline">RSS &#8599;</a>
+  </div>
+</header>
+
+<ul class="writing-list">
+{% for post in collections.writing %}
+{% include "writing-card.liquid" %}
+{% else %}
+  <li class="writing-empty">Nothing published yet.</li>
+{% endfor %}
+</ul>

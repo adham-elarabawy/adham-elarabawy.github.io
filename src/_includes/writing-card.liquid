@@ -1,6 +1,11 @@
-<li class="writing-card">
-  <div class="writing-row">
-    <h3><a href="{{ post.url }}">{{ post.data.title | escape }}</a></h3>
-    <p class="writing-date"><time datetime="{{ post.data.date | date: '%Y-%m-%d' }}">{{ post.data.date | date: "%B %Y" }}</time></p>
-  </div>
+<li class="writing-card group">
+  <a href="{{ post.url }}" class="block no-underline py-3.5 -mx-3 px-3 rounded-[4px] transition hover:bg-surface/75">
+    <div class="writing-row">
+      <h3 class="m-0 font-serif text-[1.08rem] font-semibold text-text group-hover:text-accent-600 transition leading-[1.4]">{{ post.data.title | escape }}</h3>
+      <p class="writing-date"><time datetime="{{ post.data.date | date: '%Y-%m-%d' }}">{{ post.data.date | date: "%B %Y" }}</time></p>
+    </div>
+    {% if post.data.description %}
+    <p class="m-0 mt-1 text-[0.9375rem] text-neutral-500 leading-[1.5]">{{ post.data.description | escape }}</p>
+    {% endif %}
+  </a>
 </li>
