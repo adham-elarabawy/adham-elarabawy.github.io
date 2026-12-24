@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-base text-text">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  
+  
+  
+  <title>OpenManus — Adham Elarabawy</title>
+  <meta name="description" content="An open-source 3D-printed direct-drive bionic hand." />
+  <link rel="canonical" href="https://elarabawy.com/projects/open_manus/" />
+  <link rel="alternate" type="application/atom+xml" title="Adham Elarabawy — Writing" href="https://elarabawy.com/feed.xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OpenManus" />
+  <meta property="og:description" content="An open-source 3D-printed direct-drive bionic hand." />
+  <meta property="og:site_name" content="Adham Elarabawy" />
+  <meta property="og:url" content="https://elarabawy.com/projects/open_manus/" />
+  <meta property="og:image" content="https://elarabawy.com/assets/main/me.jpg" />
+  
+  <meta property="og:image:alt" content="Adham Elarabawy" />
+  
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@adhamelarabawy" />
+  <meta name="twitter:creator" content="@adhamelarabawy" />
+  <meta name="twitter:title" content="OpenManus" />
+  <meta name="twitter:description" content="An open-source 3D-printed direct-drive bionic hand." />
+  <meta name="twitter:image" content="https://elarabawy.com/assets/main/me.jpg" />
+  <meta name="twitter:image:alt" content="Adham Elarabawy" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20261204-neutral" />
+  <link rel="icon" href="/assets/main/favicon.ico" type="image/x-icon" />
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-THF0W3K80J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-THF0W3K80J');
+  </script>
+</head>
+<body class="antialiased">
+  <div class="max-w-[42rem] mx-auto px-6 pt-10 md:pt-14 pb-12">
+    <nav class="mb-10 md:mb-12 flex justify-between items-baseline" aria-label="Primary">
+  
+  
+  <a
+    href="/"
+    class="font-serif text-[1.125rem] font-semibold tracking-[-0.015em] text-text hover:text-accent-600 transition no-underline">
+    Adham Elarabawy
+  </a>
+  
+  <div class="text-sm flex items-center gap-5">
+    <a
+      href="/projects/"
+      aria-current="page" class="text-text underline decoration-accent-500 decoration-[1.5px] underline-offset-[5px]">
+      Projects
+    </a>
+    <a
+      href="/blog/"
+      class="text-neutral-500 hover:text-accent-600 transition no-underline">
+      Writing
+    </a>
+  </div>
+</nav>
+
+    <main class="prose prose-lg max-w-none">
+      
+    </main>
+    <footer class="mt-20 pt-8 border-t border-neutral-200/80 text-center">
+  <div class="grid grid-cols-3 gap-2 md:gap-4 mb-5">
+    <brain-viewer src="/assets/brain/" cut="sagittal" edge="pearl" labels class="brain-grain h-24 sm:h-32 md:h-36"></brain-viewer>
+    <brain-viewer src="/assets/brain/" cut="axial" edge="pearl" labels class="brain-grain h-24 sm:h-32 md:h-36"></brain-viewer>
+    <brain-viewer src="/assets/brain/" cut="coronal" edge="pearl" labels class="brain-grain h-24 sm:h-32 md:h-36"></brain-viewer>
+  </div>
+  <p class="mt-0 mb-5 text-xs text-neutral-400 italic">
+    Here&rsquo;s my brain, from a T1-weighted MRI &mdash; hover to slice, drag to rotate.
+  </p>
+  <div class="pt-4 border-t border-neutral-200/60 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
+    <span>&copy; 2026 Adham Elarabawy</span>
+    <div class="flex items-center gap-4">
+      <a href="mailto:adhamelarabawy@gmail.com" class="text-neutral-400 hover:text-accent-600 transition no-underline">adhamelarabawy@gmail.com</a>
+      <a href="/feed.xml" class="text-neutral-400 hover:text-accent-600 transition no-underline">RSS</a>
+    </div>
+  </div>
+  <script type="module" src="/assets/brain/brain-viewer.js?v=20261029f"></script>
+</footer>
+
+  </div>
+  
+</body>
+</html>
