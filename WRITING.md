@@ -40,7 +40,7 @@ For a production build, `npm run build` cleans generated output and explicitly d
 
 When publication is explicitly requested, set `published: true`, replace `permalink: false` with the intended article path, and set `date` to the publication date. Build and verify the result, then commit and push to `source`; the existing GitHub Actions workflow deploys it to elarabawy.com.
 
-The older `eval.md` and `simplicity.md` starter pages are preserved at their existing URLs and excluded from the lists. Only files with `writing: true` enter the lists.
+The old `/blog/eval/` and `/blog/simplicity/` URLs redirect to the writing archive through `src/blog/legacy.njk`. Remove a slug from that template before reusing it for a new article.
 
 ## Handwritten heading treatment
 

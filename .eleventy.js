@@ -10,7 +10,7 @@ module.exports = function (eleventyConfig) {
     return `${mins} min read`;
   });
 
-  eleventyConfig.addPassthroughCopy("public");
+  eleventyConfig.addPassthroughCopy({ public: "/" });
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
 
 

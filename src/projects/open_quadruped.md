@@ -16,6 +16,8 @@ featured: true
 
 # OpenQuadruped
 
+In 2020 I built a [3D-printed quadruped](https://github.com/adham-elarabawy/open-quadruped) with three servos per leg. A Jetson Nano plans the gait, and a Teensy uses inverse kinematics to translate foot positions into joint angles.
+
 <div class="project-media">
   <video autoplay loop muted playsinline poster="/assets/projects/open_quadruped_demo-poster.jpg" aria-label="OpenQuadruped walking demo" style="width: 340px;">
     <source src="/assets/projects/open_quadruped_demo.mp4" type="video/mp4" />
@@ -26,7 +28,7 @@ featured: true
 
 I wanted to be able to tell the dog where to put its foot. The three motors in each leg would much prefer to be given angles.
 
-Working out those angles from the position of the foot is the inverse kinematics problem. I’d offset a few of the joints to make the leg easier to build, which made the [derivation](https://www.adhamelarabawy.com/images/IK_Model.pdf) a little more involved.
+Working out those angles from the position of the foot is the inverse kinematics problem. I’d offset a few of the joints to make the leg easier to build, which made the [derivation](/images/IK_Model.pdf) a little more involved.
 
 <div class="project-media">
   <img src="/assets/projects/ik_demo.png" alt="3-DOF leg inverse kinematics geometry diagram" loading="lazy" decoding="async" style="width: 240px;" />
